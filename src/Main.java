@@ -9,14 +9,13 @@ public class Main {
 
         while (running) {
             printMenu();
-            int choice = scanner.nextInt();
-            scanner.nextLine();
+            int choice = readChoice(scanner);
             switch (choice) {
                 case 1:
                     addContact(contacts, scanner);
                     break;
                 case 2:
-                    System.out.println("Inte klart än");
+                   showAllContacts(contacts);
                     break;
                 case 0:
                     System.out.println("Avslutar..!");
@@ -35,6 +34,16 @@ public class Main {
         System.out.println("2. Visa alla kontakter");
         System.out.println("0. Avsluta");
     }
+
+    public static int readChoice(Scanner scanner) {
+        String input = scanner.nextLine();
+        try {
+            return Integer.parseInt(input.trim());
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
     public static void addContact(ArrayList<Contact> contacts, Scanner scanner) {
         System.out.print("Namn: ");
         String name = scanner.nextLine();
@@ -49,10 +58,19 @@ public class Main {
        String phone = scanner.nextLine();
 
        Contact newContact = new Contact(name, email, phone);
+        contacts.add(newContact);
+        System.out.println("Kontakten sparades.");
+    }
+    public static void showAllContacts(ArrayList<Contact> contacts) {
+        if (contacts.isEmpty()) {
+            System.out.println("Lägg till kontakter för att se listan");
+            return;
+        }
 
-
-        // 4. skapa ett Contact-objekt med new Contact(...)
-        // 5. lägg till objektet i listan med contacts.add(...)
-        // 6. skriv ut en bekräftelse
+    for (Contact contact : contacts){
+        System.out.println(contact.getName());
+        System.out.println(contact.getEmail());
+        System.out.println(contact.getPhone());
+    }
     }
 }

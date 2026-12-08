@@ -3,13 +3,11 @@ public class Contact {
     private String email;
     private String phone;
 
-
     public Contact(String name, String email, String phone) {
         this.name = name;
         this.email = email;
         this.phone = phone;
     }
-
 
     public String getName() {
         return name;
@@ -27,12 +25,11 @@ public class Contact {
         this.name = name;
     }
 
-    public void  setEmail(String email) {
-        this.email  = email;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public void setPhone(String phone) {
         this.phone = phone;
     }
-
 }

@@ -27,10 +27,19 @@ public class Main {
         }
     }
 
+    public static void clearScreen() {
+        IO.println();
+        IO.print("\u001B[H\u001B[2J");
+        IO.println();
+    }
     public static void printMenu() {
-        System.out.println("1. Lägg till kontakt");
-        System.out.println("2. Visa alla kontakter");
-        System.out.println("0. Avsluta");
+        clearScreen();
+        IO.println("===========Kontaktlista=========");
+        IO.println("||   1. Lägg till kontakt     ||");
+        IO.println("||   2. Visa alla kontakter   ||");
+        IO.println("||   0. Spara och Avsluta     ||");
+        IO.println("================================");
+        IO.println();
     }
 
     public static int readChoice(Scanner scanner) {

@@ -1,16 +1,12 @@
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Scanner;
 
 public class Main {
-    private static final String FILE_NAME = "contacts.txt";
+    private static final String FILE_NAME = "contacts.json";
 
     public static void main(String[] args) {
         ArrayList<Contact> contacts = new ArrayList<>();
-        loadContacts(contacts, FILE_NAME);
+        Contact.loadFromFile(contacts, FILE_NAME);
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
@@ -20,7 +16,6 @@ public class Main {
             switch (choice) {
                 case 1:
                     addContact(contacts, scanner);
-                    saveContacts(contacts, FILE_NAME);
                     break;
                 case 2:
                     showAllContacts(contacts);
@@ -30,14 +25,12 @@ public class Main {
                     break;
                 case 4:
                     editContact(contacts, scanner);
-                    saveContacts(contacts, FILE_NAME);
                     break;
                 case 5:
                     deleteContact(contacts, scanner);
-                    saveContacts(contacts, FILE_NAME);
                     break;
                 case 0:
-                    saveContacts(contacts, FILE_NAME);
+                    Contact.saveToFile(contacts, FILE_NAME);
                     IO.println("Kontakterna sparades. Avslutar...");
                     running = false;
                     break;
@@ -170,44 +163,5 @@ public class Main {
         }
 
         IO.println("Kontakten uppdaterades.");
-    }
-
-    public static void saveContacts(ArrayList<Contact> contacts, String fileName) {
-        List<String> lines = new ArrayList<>();
-        for (Contact contact : contacts) {
-            lines.add(clean(contact.getName()) + ";"
-                    + clean(contact.getEmail()) + ";"
-                    + clean(contact.getPhone()));
-        }
-
-        try {
-            Files.write(Path.of(fileName), lines);
-        } catch (IOException e) {
-            IO.println("Kunde inte spara till filen: " + e.getMessage());
-        }
-    }
-
-    public static String clean(String text) {
-        return text.replace(";", ",");
-    }
-
-    public static void loadContacts(ArrayList<Contact> contacts, String fileName) {
-        Path path = Path.of(fileName);
-        if (!Files.exists(path)) {
-            return;
-        }
-
-        try {
-            List<String> lines = Files.readAllLines(path);
-            for (String line : lines) {
-                String[] parts = line.split(";", -1);
-                if (parts.length != 3 || parts[0].isBlank()) {
-                    continue;
-                }
-                contacts.add(new Contact(parts[0], parts[1], parts[2]));
-            }
-        } catch (IOException e) {
-            IO.println("Kunde inte läsa filen: " + e.getMessage());
-        }
     }
 }
